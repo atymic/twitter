@@ -8,12 +8,11 @@ declare(strict_types=1);
 namespace Atymic\Twitter\Tests\Unit\ApiV1\Traits;
 
 use Atymic\Twitter\ApiV1\Traits\FormattingHelpers;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class FormattingHelpersTest extends ConcernTestCase
 {
-    /**
-     * @dataProvider dataGetUserLink
-     */
+    #[DataProvider('dataGetUserLink')]
     public function testGetUserLink($user): void
     {
         $this->assertSame(
@@ -31,9 +30,7 @@ final class FormattingHelpersTest extends ConcernTestCase
         ];
     }
 
-    /**
-     * @dataProvider dataLinkAddTweetToFavorites
-     */
+    #[DataProvider('dataLinkAddTweetToFavorites')]
     public function testLinkAddTweetToFavorites($tweet): void
     {
         $this->assertSame(
@@ -50,8 +47,10 @@ final class FormattingHelpersTest extends ConcernTestCase
         ];
     }
 
-    protected function getTraitName(): string
+    protected function createSubject(): object
     {
-        return FormattingHelpers::class;
+        return new class {
+            use FormattingHelpers;
+        };
     }
 }

@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Atymic\Twitter\Tests\Unit\Concern;
 
 use Atymic\Twitter\Concern\Follows;
+use Atymic\Twitter\Contract\Querier;
 use Atymic\Twitter\Twitter;
 use Exception;
 use Prophecy\Argument;
@@ -88,8 +89,10 @@ final class FollowsTest extends ConcernTestCase
         self::assertSame($result, self::ARBITRARY_RESPONSE);
     }
 
-    protected function getTraitName(): string
+    protected function createSubject(Querier $querier): object
     {
-        return Follows::class;
+        return new class ($querier) extends QuerierHost {
+            use Follows;
+        };
     }
 }
