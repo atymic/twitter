@@ -10,6 +10,7 @@ use Atymic\Twitter\Exception\ClientException;
 use Atymic\Twitter\Http\Client\SyncClient;
 use Exception;
 use GuzzleHttp\ClientInterface;
+use GuzzleHttp\Psr7\Utils;
 use GuzzleHttp\RequestOptions;
 use JsonException;
 use PHPUnit\Framework\TestCase;
@@ -60,7 +61,7 @@ final class SyncClientTest extends TestCase
             ->willReturn($this->response->reveal());
 
         $this->response->getBody()
-            ->willReturn('{"foo": "bar"}');
+            ->willReturn(Utils::streamFor('{"foo": "bar"}'));
     }
 
     /**

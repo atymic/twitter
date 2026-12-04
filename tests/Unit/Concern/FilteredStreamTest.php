@@ -8,14 +8,11 @@ declare(strict_types=1);
 namespace Atymic\Twitter\Tests\Unit\Concern;
 
 use Atymic\Twitter\Concern\FilteredStream;
+use Atymic\Twitter\Contract\Querier;
 use Atymic\Twitter\Exception\ClientException;
 use Exception;
-use PHPUnit\Framework\MockObject\MockObject;
 use Prophecy\Argument;
 
-/**
- * @property MockObject|FilteredStream
- */
 final class FilteredStreamTest extends ConcernTestCase
 {
     /**
@@ -69,8 +66,10 @@ final class FilteredStreamTest extends ConcernTestCase
         self::assertSame($response, $result);
     }
 
-    protected function getTraitName(): string
+    protected function createSubject(Querier $querier): object
     {
-        return FilteredStream::class;
+        return new class ($querier) extends QuerierHost {
+            use FilteredStream;
+        };
     }
 }

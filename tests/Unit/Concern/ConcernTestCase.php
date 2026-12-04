@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Atymic\Twitter\Tests\Unit\Concern;
 
+use Atymic\Twitter\Contract\Querier;
 use Atymic\Twitter\Tests\Unit\AccessorTestCase;
 use Exception;
-use PHPUnit\Framework\MockObject\MockObject;
 
 abstract class ConcernTestCase extends AccessorTestCase
 {
-    protected MockObject $subject;
+    protected object $subject;
 
     /**
      * @throws Exception
@@ -19,11 +19,11 @@ abstract class ConcernTestCase extends AccessorTestCase
     {
         parent::setUp();
 
-        $this->subject = $this->getMockForTrait($this->getTraitName());
-
-        $this->subject->method('getQuerier')
-            ->willReturn($this->querier->reveal());
+        $this->subject = $this->createSubject($this->querier->reveal());
     }
 
-    abstract protected function getTraitName(): string;
+    /**
+     * An object that uses the concern under test, usually an anonymous class extending QuerierHost.
+     */
+    abstract protected function createSubject(Querier $querier): object;
 }

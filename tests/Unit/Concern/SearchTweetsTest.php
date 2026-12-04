@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Atymic\Twitter\Tests\Unit\Concern;
 
 use Atymic\Twitter\Concern\SearchTweets;
+use Atymic\Twitter\Contract\Querier;
 use Exception;
 use Prophecy\Argument;
 
@@ -51,8 +52,10 @@ final class SearchTweetsTest extends ConcernTestCase
         $this->subject->searchAll($query, $params);
     }
 
-    protected function getTraitName(): string
+    protected function createSubject(Querier $querier): object
     {
-        return SearchTweets::class;
+        return new class ($querier) extends QuerierHost {
+            use SearchTweets;
+        };
     }
 }
