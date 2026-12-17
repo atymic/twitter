@@ -7,6 +7,7 @@ namespace Atymic\Twitter\Tests\Unit\ApiV1\Service;
 use Atymic\Twitter\ApiV1\Service\Twitter;
 use BadMethodCallException;
 use Exception;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\RuntimeException;
 use PHPUnit\Framework\TestCase;
@@ -68,7 +69,7 @@ final class TwitterTest extends TestCase
     {
         $this->expectException(Exception::class);
 
-        $twitter = $this->getTwitter();
+        $twitter = $this->getTwitterExpectingNoQueryCall();
 
         $twitter->getUsers(
             [
@@ -125,7 +126,7 @@ final class TwitterTest extends TestCase
     {
         $this->expectException(Exception::class);
 
-        $twitter = $this->getTwitter();
+        $twitter = $this->getTwitterExpectingNoQueryCall();
 
         $twitter->getUsersLookup(
             [
@@ -139,10 +140,9 @@ final class TwitterTest extends TestCase
      *
      * Use a Data Provider to test this method with different params without repeating our code
      *
-     * @dataProvider providerGetList
-     *
      * @throws RuntimeException
      */
+    #[DataProvider('providerGetList')]
     public function testGetList(array $params): void
     {
         $this->paramTest('lists/show', 'getList', $params);
@@ -164,16 +164,15 @@ final class TwitterTest extends TestCase
     }
 
     /**
-     * @dataProvider providerGetListBad
-     *
      * @throws BadMethodCallException
      * @throws RuntimeException
      */
+    #[DataProvider('providerGetListBad')]
     public function testGetListFails(array $params): void
     {
         $this->expectException(Exception::class);
 
-        $twitter = $this->getTwitter();
+        $twitter = $this->getTwitterExpectingNoQueryCall();
 
         $twitter->getList($params);
     }
@@ -190,10 +189,9 @@ final class TwitterTest extends TestCase
     /**
      * getListMembers can accept list_id, or slug and owner_screen_name, or slug and owner_id.
      *
-     * @dataProvider providerGetListMembers
-     *
      * @throws RuntimeException
      */
+    #[DataProvider('providerGetListMembers')]
     public function testGetListMembers(array $params): void
     {
         $this->paramTest('lists/members', 'getListMembers', $params);
@@ -215,16 +213,15 @@ final class TwitterTest extends TestCase
     }
 
     /**
-     * @dataProvider providerGetListMembersBad
-     *
      * @throws BadMethodCallException
      * @throws RuntimeException
      */
+    #[DataProvider('providerGetListMembersBad')]
     public function testGetListMembersFails(array $params): void
     {
         $this->expectException(Exception::class);
 
-        $twitter = $this->getTwitter();
+        $twitter = $this->getTwitterExpectingNoQueryCall();
 
         $twitter->getListMembers($params);
     }
@@ -243,10 +240,9 @@ final class TwitterTest extends TestCase
      * or slug and owner_screen_name and user_id, or slug and owner_screen_name and screen_name,
      * or slug and owner_id and user_id, or slug and owner_id and screen_name.
      *
-     * @dataProvider providerGetListMember
-     *
      * @throws RuntimeException
      */
+    #[DataProvider('providerGetListMember')]
     public function testGetListMember(array $params): void
     {
         $this->paramTest('lists/members/show', 'getListMember', $params);
@@ -277,16 +273,15 @@ final class TwitterTest extends TestCase
     }
 
     /**
-     * @dataProvider providerGetListMemberBad
-     *
      * @throws BadMethodCallException
      * @throws RuntimeException
      */
+    #[DataProvider('providerGetListMemberBad')]
     public function testGetListMemberFails(array $params): void
     {
         $this->expectException(Exception::class);
 
-        $twitter = $this->getTwitter();
+        $twitter = $this->getTwitterExpectingNoQueryCall();
         $twitter->getListMembers($params);
     }
 
@@ -346,6 +341,20 @@ final class TwitterTest extends TestCase
                 self::anything(),
                 $queryParams
             );
+
+        return $twitter;
+    }
+
+    /**
+     * @return MockObject|Twitter
+     *
+     * @throws Exception
+     */
+    protected function getTwitterExpectingNoQueryCall(): MockObject
+    {
+        $twitter = $this->getTwitter();
+        $twitter->expects(self::never())
+            ->method('query');
 
         return $twitter;
     }

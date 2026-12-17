@@ -6,11 +6,10 @@ namespace Atymic\Twitter\Tests\Unit\ApiV1\Traits;
 
 use Atymic\Twitter\Tests\Unit\AccessorTestCase;
 use Exception;
-use PHPUnit\Framework\MockObject\MockObject;
 
 abstract class ConcernTestCase extends AccessorTestCase
 {
-    protected MockObject $subject;
+    protected object $subject;
 
     /**
      * @throws Exception
@@ -19,8 +18,11 @@ abstract class ConcernTestCase extends AccessorTestCase
     {
         parent::setUp();
 
-        $this->subject = $this->getMockForTrait($this->getTraitName());
+        $this->subject = $this->createSubject();
     }
 
-    abstract protected function getTraitName(): string;
+    /**
+     * An object that uses the trait under test, usually an anonymous class.
+     */
+    abstract protected function createSubject(): object;
 }

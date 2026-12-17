@@ -10,6 +10,7 @@ namespace Atymic\Twitter\Tests\Unit\Concern;
 use Atymic\Twitter\ApiV1\Contract\Twitter as TwitterV1Contract;
 use Atymic\Twitter\Concern\HotSwapper;
 use Atymic\Twitter\Contract\Configuration;
+use Atymic\Twitter\Contract\Querier;
 use Atymic\Twitter\Contract\Twitter as TwitterV2Contract;
 use Exception;
 use Prophecy\Prophecy\ObjectProphecy;
@@ -64,8 +65,10 @@ final class HotSwapperTest extends ConcernTestCase
         self::assertInstanceOf(TwitterV2Contract::class, $result);
     }
 
-    protected function getTraitName(): string
+    protected function createSubject(Querier $querier): object
     {
-        return HotSwapper::class;
+        return new class ($querier) extends QuerierHost {
+            use HotSwapper;
+        };
     }
 }

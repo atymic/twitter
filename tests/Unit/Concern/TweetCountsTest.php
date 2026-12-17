@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Atymic\Twitter\Tests\Unit\Concern;
 
 use Atymic\Twitter\Concern\TweetCounts;
+use Atymic\Twitter\Contract\Querier;
 use Exception;
 use Prophecy\Argument;
 
@@ -47,8 +48,10 @@ final class TweetCountsTest extends ConcernTestCase
         $this->subject->countAll($query);
     }
 
-    protected function getTraitName(): string
+    protected function createSubject(Querier $querier): object
     {
-        return TweetCounts::class;
+        return new class ($querier) extends QuerierHost {
+            use TweetCounts;
+        };
     }
 }

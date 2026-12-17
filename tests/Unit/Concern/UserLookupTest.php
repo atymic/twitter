@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Atymic\Twitter\Tests\Unit\Concern;
 
 use Atymic\Twitter\Concern\UserLookup;
+use Atymic\Twitter\Contract\Querier;
 use Exception;
 use Prophecy\Argument;
 
@@ -88,8 +89,10 @@ final class UserLookupTest extends ConcernTestCase
         $this->subject->getUsersByUsernames([$username1, $username2], $params);
     }
 
-    protected function getTraitName(): string
+    protected function createSubject(Querier $querier): object
     {
-        return UserLookup::class;
+        return new class ($querier) extends QuerierHost {
+            use UserLookup;
+        };
     }
 }

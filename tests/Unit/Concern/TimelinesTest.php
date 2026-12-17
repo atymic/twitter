@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Atymic\Twitter\Tests\Unit\Concern;
 
 use Atymic\Twitter\Concern\Timelines;
+use Atymic\Twitter\Contract\Querier;
 use Exception;
 
 final class TimelinesTest extends ConcernTestCase
@@ -40,8 +41,10 @@ final class TimelinesTest extends ConcernTestCase
         $this->subject->userMentions($userId, $params);
     }
 
-    protected function getTraitName(): string
+    protected function createSubject(Querier $querier): object
     {
-        return Timelines::class;
+        return new class ($querier) extends QuerierHost {
+            use Timelines;
+        };
     }
 }
